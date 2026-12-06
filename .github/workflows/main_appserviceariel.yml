@@ -36,7 +36,7 @@ jobs:
 
       # Ejecuta las pruebas antes de preparar el despliegue.
       - name: Ejecutar pruebas unitarias
-        run: php artisan test --testsuite=Unit
+        run: php artisan test --testsuite=Unit --display-warnings
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
