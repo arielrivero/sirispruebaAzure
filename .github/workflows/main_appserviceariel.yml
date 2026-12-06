@@ -1,5 +1,7 @@
 # Docs for the Azure Web Apps Deploy action:
 # https://github.com/Azure/webapps-deploy
+# More GitHub Actions for Azure:
+# https://github.com/Azure/actions
 
 name: Build and deploy PHP app to Azure Web App - AppServiceAriel
 
@@ -34,9 +36,17 @@ jobs:
         if: steps.check_files.outputs.files_exists == 'true'
         run: composer validate --no-check-publish && composer install --prefer-dist --no-progress
 
-      # Ejecuta las pruebas antes de preparar el despliegue.
+      # Crea un archivo vacío solo en el entorno de GitHub Actions.
+      - name: Preparar entorno de pruebas
+        run: touch .env
+
+      # Ejecuta únicamente la suite de pruebas unitarias.
       - name: Ejecutar pruebas unitarias
         run: php artisan test --testsuite=Unit --display-warnings
+
+      # Elimina el archivo temporal antes de preparar el artefacto.
+      - name: Eliminar entorno temporal
+        run: rm -f .env
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
